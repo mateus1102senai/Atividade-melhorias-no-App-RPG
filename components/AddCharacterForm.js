@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { View, TextInput, TouchableOpacity, Text, StyleSheet, Alert } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 
 export default function AddCharacterForm({ onAddCharacter }) {
   const [newCharacter, setNewCharacter] = useState("");
 
   const handleAddCharacter = () => {
     if (newCharacter.trim() === "") {
-      Alert.alert("Erro", "Por favor, digite um nome para o personagem.");
+      Alert.alert("⚠️ Atenção", "Por favor, digite um nome épico para o personagem!");
       return;
     }
     onAddCharacter(newCharacter);
@@ -15,17 +16,30 @@ export default function AddCharacterForm({ onAddCharacter }) {
 
   return (
     <View style={styles.container}>
-      <View style={styles.inputRow}>
-        <TextInput
-          style={styles.input}
-          placeholder="🎭 Nome do novo personagem..."
-          placeholderTextColor="#8B4513"
-          value={newCharacter}
-          onChangeText={setNewCharacter}
-          onSubmitEditing={handleAddCharacter}
-        />
-        <TouchableOpacity style={styles.button} onPress={handleAddCharacter}>
-          <Text style={styles.buttonText}>⚔️</Text>
+      <View style={styles.formContainer}>
+        <View style={styles.inputContainer}>
+          <TextInput
+            style={styles.input}
+            placeholder="🎭 Digite o nome do herói..."
+            placeholderTextColor="rgba(255, 255, 255, 0.6)"
+            value={newCharacter}
+            onChangeText={setNewCharacter}
+            onSubmitEditing={handleAddCharacter}
+          />
+        </View>
+        <TouchableOpacity 
+          style={styles.buttonContainer} 
+          onPress={handleAddCharacter}
+          activeOpacity={0.8}
+        >
+          <LinearGradient
+            colors={['#FF6B6B', '#FF8E53']}
+            start={{x: 0, y: 0}}
+            end={{x: 1, y: 1}}
+            style={styles.button}
+          >
+            <Text style={styles.buttonText}>⚔️</Text>
+          </LinearGradient>
         </TouchableOpacity>
       </View>
     </View>
@@ -34,35 +48,49 @@ export default function AddCharacterForm({ onAddCharacter }) {
 
 const styles = StyleSheet.create({
   container: {
-    marginBottom: 20,
+    marginBottom: 25,
   },
-  inputRow: {
+  formContainer: {
     flexDirection: "row",
+    alignItems: "center",
+  },
+  inputContainer: {
+    flex: 1,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    borderRadius: 25,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.2)',
+    marginRight: 15,
+    elevation: 5,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
   },
   input: {
-    flex: 1,
-    borderWidth: 2,
-    borderColor: "#E69A28", // Dourado D&D
-    borderRadius: 12,
-    padding: 12,
-    backgroundColor: "#F4E4BC", // Pergaminho D&D
-    color: "#1A0E0A",
+    paddingHorizontal: 20,
+    paddingVertical: 15,
+    color: "#FFFFFF",
     fontSize: 16,
+    fontWeight: "500",
+  },
+  buttonContainer: {
+    borderRadius: 25,
+    elevation: 8,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
   },
   button: {
-    backgroundColor: "#C5282F", // Vermelho D&D oficial
-    padding: 12,
-    borderRadius: 12,
-    marginLeft: 10,
+    width: 60,
+    height: 60,
+    borderRadius: 30,
     justifyContent: "center",
     alignItems: "center",
-    width: 50,
-    borderWidth: 2,
-    borderColor: "#E69A28", // Borda dourada D&D
   },
   buttonText: {
-    color: "#E69A28", // Dourado D&D
-    fontSize: 18,
+    fontSize: 24,
     fontWeight: "bold",
   },
 });

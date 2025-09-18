@@ -1,4 +1,4 @@
-// App.js - Party RPG com AsyncStorage
+// App.js - Party RPG Premium Design
 import React, { useState, useEffect } from "react";
 import {
   SafeAreaView,
@@ -8,8 +8,10 @@ import {
   LayoutAnimation,
   UIManager,
   Platform,
+  ImageBackground,
 } from "react-native";
 import { StatusBar } from "expo-status-bar";
+import { LinearGradient } from 'expo-linear-gradient';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Componentes
@@ -142,41 +144,52 @@ export default function App() {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar style="light" />
-      <Toast
-        visible={toast.visible}
-        message={toast.message}
-        type={toast.type}
-        onHide={hideToast}
-      />
-      
-      <Header />
-      <AddCharacterForm onAddCharacter={addCharacter} />
-      <FilterBar filter={filter} onFilterChange={setFilter} />
+    <LinearGradient
+      colors={['#0F0C29', '#24243e', '#302b63']}
+      style={styles.container}
+    >
+      <SafeAreaView style={styles.safeArea}>
+        <StatusBar style="light" />
+        <Toast
+          visible={toast.visible}
+          message={toast.message}
+          type={toast.type}
+          onHide={hideToast}
+        />
+        
+        <Header />
+        <AddCharacterForm onAddCharacter={addCharacter} />
+        <FilterBar filter={filter} onFilterChange={setFilter} />
 
-      {/* Lista de personagens */}
-      <FlatList
-        data={filteredCharacters}
-        keyExtractor={(item) => String(item.id)}
-        renderItem={renderCharacter}
-        style={styles.list}
-        showsVerticalScrollIndicator={false}
-      />
-    </SafeAreaView>
+        {/* Lista de personagens */}
+        <FlatList
+          data={filteredCharacters}
+          keyExtractor={(item) => String(item.id)}
+          renderItem={renderCharacter}
+          style={styles.list}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.listContent}
+        />
+      </SafeAreaView>
+    </LinearGradient>
   );
 }
 
-// Estilos simplificados
+// Estilos premium
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#1A0E0A", // Vermelho D&D muito escuro
-    paddingTop: 50, // Espaço para status bar
+  },
+  safeArea: {
+    flex: 1,
+    paddingTop: 40,
     paddingHorizontal: 20,
     paddingBottom: 20,
   },
   list: {
     flex: 1,
+  },
+  listContent: {
+    paddingBottom: 20,
   },
 });
